@@ -909,6 +909,56 @@ const unitVideos = {
     }
 };
 
+// SUPPORTED VIDEO EXTENSIONS
+
+const videoExtensions = [".mp4", ".MP4", ".Mp4", ".mP4"];
+
+// VIDEO LOADER WITH AUTOMATIC EXTENSION DETECTION
+
+function loadVideoWithFallback(unitFolder, track) {
+
+    let attempt = 0;
+
+    videoPlayer.onerror = null;
+
+    function tryNextExtension() {
+
+        if (attempt >= videoExtensions.length) {
+
+            videoPlayer.onerror = null;
+
+            console.error(
+                "Video could not be found. Tried all extensions:",
+                track,
+                videoExtensions
+            );
+
+            return;
+        }
+
+        const videoPath =
+            `/video/${unitFolder}/${track}${videoExtensions[attempt]}`;
+
+        console.log("Trying video:", videoPath);
+
+        attempt++;
+
+        videoSource.src = videoPath;
+
+        videoPlayer.load();
+
+        showVideoPlayer();
+
+    }
+
+    videoPlayer.onerror = () => {
+        console.warn("Video not found. Trying next extension...");
+        tryNextExtension();
+    };
+
+    tryNextExtension();
+}
+
 // VIDEO BUTTON
 
 videoBtn.addEventListener("click", function(e) {
@@ -951,15 +1001,7 @@ videoBtn.addEventListener("click", function(e) {
 
         btn.addEventListener("click", () => {
 
-            const videoPath = `/video/${unitFolder}/${track}.MP4`;
-
-            console.log("Loading video:", videoPath);
-
-            videoSource.src = videoPath;
-
-            videoPlayer.load();
-
-            showVideoPlayer();
+            loadVideoWithFallback(unitFolder, track);
 
         });
 
