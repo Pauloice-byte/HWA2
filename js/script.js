@@ -865,145 +865,167 @@ const videoPlayer = document.getElementById("slide-video");
 const videoSource = document.getElementById("video-source");
 const hideVideoBtn = document.getElementById("hide-video-btn");
 
+
+// ==========================
+// SHOW VIDEO PLAYER
+// ==========================
+
 function showVideoPlayer() {
     videoPlayer.style.display = "block";
     hideVideoBtn.style.display = "inline-block";
 }
 
+
+// ==========================
+// HIDE VIDEO PLAYER
+// ==========================
+
 hideVideoBtn.addEventListener("click", () => {
+
     videoPlayer.pause();
     videoPlayer.style.display = "none";
     hideVideoBtn.style.display = "none";
+
+    videoSource.removeAttribute("src");
+    videoPlayer.load();
+
 });
+
+
+// ==========================
+// FULLSCREEN
+// ==========================
 
 videoPlayer.addEventListener("dblclick", () => {
+
     if (!document.fullscreenElement) {
-        videoPlayer.requestFullscreen().catch(err => console.log(err));
+
+        videoPlayer.requestFullscreen().catch(err => {
+            console.log(err);
+        });
+
     } else {
+
         document.exitFullscreen();
+
     }
+
 });
 
+
+// ==========================
 // VIDEO MAPPING: UNIT → PAGE → VIDEO FILES
+// ==========================
 
 const unitVideos = {
+
     1: {
         9: ["Headway-Openers---Elementary---Unit-1"],
         15: ["Hw5e-Elem-U01---London"]
     },
+
     3: {
         24: ["br2_004_v1_1", "br2_004_v1_2"],
         25: ["br2_004_v1_3"]
     },
+
     6: {
         44: ["br2_004_v2_1"],
         45: ["br2_004_v2_2", "br2_004_v2_3"]
     },
+
     9: {
         64: ["br2_004_v3_1", "br2_004_v3_2"],
         65: ["br2_004_v3_3", "br2_004_v3_4", "br2_004_v3_5", "br2_004_v3_6"]
     },
+
     12: {
         84: ["br2_004_v4_1"],
         85: ["br2_004_v4_2", "br2_004_v4_3", "br2_004_v4_4"]
     }
+
 };
 
+
+// ==========================
 // SUPPORTED VIDEO EXTENSIONS
+// ==========================
 
-const videoExtensions = [".mp4", ".MP4", ".Mp4", ".mP4"];
+const videoExtensions = [
+    ".mp4",
+    ".MP4",
+    ".Mp4",
+    ".mP4"
+];
 
-// VIDEO LOADER WITH AUTOMATIC EXTENSION DETECTION
 
-// VIDEO LOADER WITH AUTOMATIC EXTENSION DETECTION
+// ==========================
+// AUTOMATIC VIDEO FILE DETECTION
+// ==========================
 
 async function loadVideoWithFallback(unitFolder, track) {
-
-    const extensions = [".mp4", ".MP4", ".Mp4", ".mP4"];
 
     videoPlayer.pause();
 
     videoPlayer.onerror = null;
 
-    for (const extension of extensions) {
+    let videoFound = false;
+
+    for (const extension of videoExtensions) {
 
         const videoPath =
             `/video/${unitFolder}/${track}${extension}`;
 
-        try {
+        console.log("Checking video:", videoPath);
 
-            console.log("Checking:", videoPath);
+        try {
 
             const response = await fetch(videoPath, {
                 method: "HEAD",
                 cache: "no-store"
             });
 
-            if (response.ok) {
-
-                console.log("Video found:", videoPath);
-
-                videoSource.src = videoPath;
-
-                videoPlayer.load();
-
-                showVideoPlayer();
-
-                return;
+            if (!response.ok) {
+                continue;
             }
+
+            console.log("Video found:", videoPath);
+
+            videoSource.src = videoPath;
+
+            videoPlayer.load();
+
+            showVideoPlayer();
+
+            videoFound = true;
+
+            break;
 
         } catch (error) {
 
-            console.warn("Could not check:", videoPath);
+            console.warn("Could not access:", videoPath);
 
         }
-    }
-
-    console.error("Video not found:", track);
-
-    alert(`Could not find video: ${track}`);
-
-}
-
-    function tryNextExtension() {
-
-        if (attempt >= videoExtensions.length) {
-
-            videoPlayer.onerror = null;
-
-            console.error(
-                "Video could not be found. Tried all extensions:",
-                track,
-                videoExtensions
-            );
-
-            return;
-        }
-
-        const videoPath =
-            `/video/${unitFolder}/${track}${videoExtensions[attempt]}`;
-
-        console.log("Trying video:", videoPath);
-
-        attempt++;
-
-        videoSource.src = videoPath;
-
-        videoPlayer.load();
-
-        showVideoPlayer();
 
     }
 
-    videoPlayer.onerror = () => {
-        console.warn("Video not found. Trying next extension...");
-        tryNextExtension();
-    };
+    if (!videoFound) {
 
-    tryNextExtension();
+        console.error(
+            "Video not found. Checked extensions:",
+            videoExtensions
+        );
+
+        alert(`Video not found: ${track}`);
+
+    }
+
 }
 
+
+// ==========================
 // VIDEO BUTTON
+// ==========================
 
 videoBtn.addEventListener("click", function(e) {
 
@@ -1011,8 +1033,10 @@ videoBtn.addEventListener("click", function(e) {
     e.stopPropagation();
 
     if (videoListContainer.style.display === "flex") {
+
         videoListContainer.style.display = "none";
         return;
+
     }
 
     videoListContainer.innerHTML = "";
@@ -1037,15 +1061,23 @@ videoBtn.addEventListener("click", function(e) {
 
     const unitFolder = `unit_${unit}`;
 
+
+    // CREATE VIDEO BUTTONS
+
     tracks.forEach((track, index) => {
 
         const btn = document.createElement("button");
 
         btn.textContent = `Video ${index + 1}`;
 
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async (event) => {
 
-            loadVideoWithFallback(unitFolder, track);
+            event.preventDefault();
+            event.stopPropagation();
+
+            await loadVideoWithFallback(unitFolder, track);
+
+            videoListContainer.style.display = "none";
 
         });
 
@@ -1057,10 +1089,15 @@ videoBtn.addEventListener("click", function(e) {
 
 });
 
+
+// ==========================
 // HIDE VIDEO LIST WHEN CLICKING OUTSIDE
+// ==========================
 
 window.addEventListener("click", () => {
+
     videoListContainer.style.display = "none";
+
 });
 
 /* =========================================================
