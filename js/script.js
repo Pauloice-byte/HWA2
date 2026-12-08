@@ -739,15 +739,36 @@ audioBtn.addEventListener("click", function(e) {
     audioListContainer.innerHTML = "";
     audioListContainer.style.display = "flex";
 
-    if (currentImages.length === 0) return;
+   if (!currentImages || currentImages.length === 0) {
+    audioListContainer.style.display = "none";
+    return;
+}
 
-    const pageSrc = currentImages[currentIndex];
+const pageSrc = currentImages[currentIndex];
 
-    // Determine if Student or Activity Book
-    let bookType;
-    if (pageSrc.includes("student-book-pages")) bookType = "student";
-    else if (pageSrc.includes("activity-book-pages")) bookType = "activity";
-    else return;
+if (!pageSrc) {
+    console.error("Audio error: current page is undefined.", {
+        currentImages,
+        currentIndex
+    });
+
+    audioListContainer.style.display = "none";
+    return;
+}
+
+// Determine if Student or Activity Book
+let bookType;
+
+if (pageSrc.includes("student-book-pages")) {
+    bookType = "student";
+} 
+else if (pageSrc.includes("activity-book-pages")) {
+    bookType = "activity";
+} 
+else {
+    audioListContainer.style.display = "none";
+    return;
+}
 
     // Extract unit number
     const unitMatch = pageSrc.match(/unit_(\d+)/i);
@@ -761,18 +782,15 @@ audioBtn.addEventListener("click", function(e) {
 
     // Define audio tracks for all units (Student Book)
     const studentBookAudioTracks = {
-        1:{10:["page10_Track_1.1","page10_Track_1.2","page10_Track_1.3"],11:["page11_Track_1.4","page11_Track_1.5"],12:["page12_Track_1.6","page12_Track_1.7"],13:["page13_Track_1.8","page13_Track_1.9","page13_Track_1.10"],14:["page14_Track_1.11","page14_Track_1.12"],15:["page15_Track_1.13"],16:["page16_Track_1.14"],17:["page17_Track_1.15","page17_Track_1.16"]},
-        2:{20:["page20_Track_2.1","page20_Track_2.2","page20_Track_2.3"],21:["page21_Track_2.4","page21_Track_2.5","page21_Track_2.6"],22:["page22_Track_2.7","page22_Track_2.8"],23:["page23_Track_2.9","page23_Track_2.10","page23_Track_2.10","page23_Track_2.11"],26:["page26_Track_2.12","page26_Track_2.13"],27:["page27_Track_2.14","page27_Track_2.15","page27_Track_2.16","page27_Track_2.17","page27_Track_2.18"],28:["page28_Track_2.19"]},
-        3:{30:["page30_Track_3.1","page30_Track_3.2"],31:["page31_Track_3.3","page31_Track_3.4"],32:["page32_Track_3.5"],33:["page33_Track_3.6"],34:["page34_Track_3.7"],36:["page36_Track_3.8"],37:["page37_Track_3.9","page37_Track_3.10"]},
-        4:{40:["page40_Track_4.1","page40_Track_4.2"],41:["page41_Track_4.3","page41_Track_4.4"],42:["page42_Track_4.5"],43:["page43_Track_4.6","page43_Track_4.7"],45:["page45_Track_4.8"],46:["page46_Track_4.9","page46_Track_4.10","page46_Track_4.11"],47:["page47_Track_4.12","page47_Track_4.13","page47_Track_4.14","page47_Track_4.15"],48:["page48_Track_4.16"]},
-        5:{50:["page50_Track_5.1","page50_Track_5.2"],51:["page51_Track_5.3","page51_Track_5.4","page51_Track_5.5","page51_Track_5.6"],52:["page52_Track_5.7","page52_Track_5.8"],53:["page53_Track_5.9","page53_Track_5.10"],54:["page54_Track_5.11"],56:["page56_Track_5.12","page56_Track_5.13","page56_Track_5.14"],57:["page57_Track_5.15","page57_Track_5.16","page57_Track_5.17"]},
-        6:{60:["page60_Track_6.1","page60_Track_6.2"],61:["page61_Track_6.3","page61_Track_6.4","page61_Track_6.5"],62:["page62_Track_6.6","page62_Track_6.7","page62_Track_6.8"],63:["page63_Track_6.9"],64:["page64_Track_6.10"],66:["page66_Track_6.11","page66_Track_6.12"],67:["page67_Track_6.13","page67_Track_6.14","page67_Track_6.15"],68:["page68_Track_6.16"]},
-        7:{70:["page70_Track_7.1"],71:["page71_Track_7.2","page71_Track_7.3"],72:["page72_Track_7.4","page72_Track_7.5"],73:["page73_Track_7.6"],76:["page76_Track_7.7"],77:["page77_Track_7.8"]},
-        8:{80:["page80_Track_8.1"],81:["page81_Track_8.2","page81_Track_8.3"],82:["page82_Track_8.4","page82_Track_8.5","page82_Track_8.6"],83:["page83_Track_8.7","page83_Track_8.8"],84:["page84_Track_8.9","page84_Track_8.10"],85:["page85_Track_8.11"],86:["page86_Track_8.12"],87:["page87_Track_8.13","page87_Track_8.14","page87_Track_8.15"]},
-        9:{90:["page90_Track_9.1","page90_Track_9.2","page90_Track_9.3"],91:["page91_Track_9.4","page91_Track_9.5","page91_Track_9.6"],92:["page92_Track_9.7","page92_Track_9.8","page92_Track_9.9"],93:["page93_Track_9.10"],97:["page97_Track_9.11","page97_Track_9.12"]},
-        10:{100:["page100_Track_10.1","page100_Track_10.2"],101:["page101_Track_10.3","page101_Track_10.4","page101_Track_10.5"],102:["page102_Track_10.6","page102_Track_10.7"],103:["page103_Track_10.8","page103_Track_10.9","page103_Track_10.10"],104:["page104_Track_10.11"],106:["page106_Track_10.12"],107:["page107_Track_10.13"]},
-        11:{111:["page111_Track_11.1","page111_Track_11.2","page111_Track_11.3"],112:["page112_Track_11.4","page112_Track_11.5"],113:["page113_Track_11.6","page113_Track_11.7"],116:["page116_Track_11.8","page116_Track_11.9","page116_Track_11.10"],117:["page117_Track_11.11","page117_Track_11.12"],118:["page118_Track_11.13"]},
-        12:{120:["page120_Track_12.1","page120_Track_12.2"],121:["page121_Track_12.3"],122:["page122_Track_12.4","page122_Track_12.5"],123:["page123_Track_12.6","page123_Track_12.7"],124:["page124_Track_12.8"],126:["page126_Track_12.9","page126_Track_12.10"],127:["page127_Track_12.11","page127_Track_12.12","page127_Track_12.13"],128:["page128_Track_12.14"]},
+        1: {7:["page7_Track_1.1"],9:["page9_Track_1.2","page9_Track_1.3"],10:["page10_Track_1.4","page10_Track_1.5"],11:["page11_Track_1.6"]},
+        2: {13:["page13_Track_2.1"],14:["page14_Track_2.2"],15:["page15_Track_2.3","page15_Track_2.4","page15_Track_2.5"],16:["page16_Track_2.6"]},
+
+
+
+
+
+
+        
     };
 
     // Define audio tracks for all units (Activity Book)
@@ -808,8 +826,8 @@ audioBtn.addEventListener("click", function(e) {
         btn.textContent = `Audio ${trackNumber}`;
 
         btn.addEventListener("click", () => {
-            const folder = bookType === "student" ? "student_book_audios" : "activity_book_audios";
-            audioSource.src = `audio/${folder}/unit_${unit}/${track}.mp3`;
+            const folder = bookType === "student" ? "student-book-audios" : "activity_book_audios";
+            audioSource.src = `audios/${folder}/unit_${unit}/${track}.mp3`;
             audioPlayer.load();
             showAudioPlayer(); // <-- use the new function
             audioPlayer.controls = true;
@@ -860,29 +878,27 @@ videoPlayer.addEventListener("dblclick", () => {
 });
 
 // Define videos for Unit 1
-// Define videos for Unit 1
 const unitVideos = {
     1: {
-        10: ["presentation1"],
         },
     3: {
-        24: ["br2_004_v1_1","br2_004_v1_2"],
-        25: ["br2_004_v1_3"]
+        24: ["br2e_p-i_v1_1","br2e_p-i_v1_2","br2e_p-i_v1_3"],
+        25: ["br2e_p-i_v1_4final"]
     },
 
     6: {
-        44: ["br2_004_v2_1"],
-        45: ["br2_004_v2_2","br2_004_v2_3"]
+        44: ["br2e_p-i_v2_1"],
+        45: ["br2e_p-i_v2_2","br2e_p-i_v2_3"]
     },
 
     9: {
-        64: ["br2_004_v3_1", "br2_004_v3_2"],
-        65: ["br2_004_v3_3","br2_004_v3_4","br2_004_v3_5","br2_004_v3_6"]
+        64: ["br2e_p-i_v3_1"],
+        65: ["br2e_p-i_v3_2"]
     },
 
     12: {
-        84: ["br2_004_v4_1"],
-        85: ["br2_004_v4_2","br2_004_v4_3","br2_004_v4_4"]
+        84: ["br2e_p-i_v4_1"],
+        85: ["br2e_p-i_v4_2"]
     }
 };
 // Click event for video icon (Student Book only)
@@ -939,14 +955,6 @@ videoBtn.addEventListener("click", function(e) {
 window.addEventListener("click", () => {
     videoListContainer.style.display = "none";
 });
-const gamesBtn =
-    document.getElementById("games-btn");
-
-const gamesHub =
-    document.getElementById("games-hub");
-
-const gameCards =
-    document.querySelectorAll(".game-card");
 
 /* =========================================================
    GAMES ENVIRONMENT
