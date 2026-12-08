@@ -951,7 +951,7 @@ videoBtn.addEventListener("click", function(e) {
 
         btn.addEventListener("click", () => {
 
-            const videoPath = `/video/${unitFolder}/${track}.Mp4`;
+            const videoPath = `/video/${unitFolder}/${track}.MP4`;
 
             console.log("Loading video:", videoPath);
 
