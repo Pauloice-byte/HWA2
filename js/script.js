@@ -915,11 +915,55 @@ const videoExtensions = [".mp4", ".MP4", ".Mp4", ".mP4"];
 
 // VIDEO LOADER WITH AUTOMATIC EXTENSION DETECTION
 
-function loadVideoWithFallback(unitFolder, track) {
+// VIDEO LOADER WITH AUTOMATIC EXTENSION DETECTION
 
-    let attempt = 0;
+async function loadVideoWithFallback(unitFolder, track) {
+
+    const extensions = [".mp4", ".MP4", ".Mp4", ".mP4"];
+
+    videoPlayer.pause();
 
     videoPlayer.onerror = null;
+
+    for (const extension of extensions) {
+
+        const videoPath =
+            `/video/${unitFolder}/${track}${extension}`;
+
+        try {
+
+            console.log("Checking:", videoPath);
+
+            const response = await fetch(videoPath, {
+                method: "HEAD",
+                cache: "no-store"
+            });
+
+            if (response.ok) {
+
+                console.log("Video found:", videoPath);
+
+                videoSource.src = videoPath;
+
+                videoPlayer.load();
+
+                showVideoPlayer();
+
+                return;
+            }
+
+        } catch (error) {
+
+            console.warn("Could not check:", videoPath);
+
+        }
+    }
+
+    console.error("Video not found:", track);
+
+    alert(`Could not find video: ${track}`);
+
+}
 
     function tryNextExtension() {
 
