@@ -943,7 +943,8 @@ videoBtn.addEventListener("click", function(e) {
     const pageNum = parseInt(pageMatch[1]);
 
     // Get videos for this page
-    const tracks = unitVideos[unit] ? unitVideos[unit][pageNum] || [] : [];
+    const unitFolder = `unit_${unit}`;
+const tracks = unitVideos[unit]?.[pageNum] || [];
 
     if (tracks.length === 0) return; // <- do nothing if no videos
 
@@ -952,7 +953,7 @@ videoBtn.addEventListener("click", function(e) {
         btn.textContent = `Video ${index + 1}`;
 
         btn.addEventListener("click", () => {
-            videoSource.src = `video/unit_${unit}/${track}.mp4`;
+            videoSource.src = `/video/${unitFolder}/${track}.mp4`;
             videoPlayer.load();
             showVideoPlayer();
         });
