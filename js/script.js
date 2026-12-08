@@ -852,10 +852,11 @@ window.addEventListener("click", () => {
     audioListContainer.style.display = "none";
 });
 // ==========================
-// VIDEO FUNCTIONALITY FOR UNIT 1
+// VIDEO FUNCTIONALITY
 // ==========================
 
 const videoBtn = document.querySelector('a img[alt="Videos"]').parentElement;
+
 const videoListContainer = document.createElement("div");
 videoListContainer.id = "video-list-container";
 document.body.appendChild(videoListContainer);
@@ -864,20 +865,17 @@ const videoPlayer = document.getElementById("slide-video");
 const videoSource = document.getElementById("video-source");
 const hideVideoBtn = document.getElementById("hide-video-btn");
 
-// Show video player and hide button
 function showVideoPlayer() {
     videoPlayer.style.display = "block";
     hideVideoBtn.style.display = "inline-block";
 }
 
-// Hide video player when hide button is clicked
 hideVideoBtn.addEventListener("click", () => {
     videoPlayer.pause();
     videoPlayer.style.display = "none";
     hideVideoBtn.style.display = "none";
 });
 
-// Double-click to toggle fullscreen
 videoPlayer.addEventListener("dblclick", () => {
     if (!document.fullscreenElement) {
         videoPlayer.requestFullscreen().catch(err => console.log(err));
@@ -886,83 +884,95 @@ videoPlayer.addEventListener("dblclick", () => {
     }
 });
 
-// Define videos for Unit 1
+// VIDEO MAPPING: UNIT → PAGE → VIDEO FILES
+
 const unitVideos = {
-      1: {
-        9: ["Headway-Openers---Elementary---Unit-1"],15:["Hw5e-Elem-U01---London"]},
+    1: {
+        9: ["Headway-Openers---Elementary---Unit-1"],
+        15: ["Hw5e-Elem-U01---London"]
+    },
     3: {
-        24: ["br2_004_v1_1","br2_004_v1_2"],
+        24: ["br2_004_v1_1", "br2_004_v1_2"],
         25: ["br2_004_v1_3"]
     },
-
     6: {
         44: ["br2_004_v2_1"],
-        45: ["br2_004_v2_2","br2_004_v2_3"]
+        45: ["br2_004_v2_2", "br2_004_v2_3"]
     },
-
     9: {
         64: ["br2_004_v3_1", "br2_004_v3_2"],
-        65: ["br2_004_v3_3","br2_004_v3_4","br2_004_v3_5","br2_004_v3_6"]
+        65: ["br2_004_v3_3", "br2_004_v3_4", "br2_004_v3_5", "br2_004_v3_6"]
     },
-
     12: {
         84: ["br2_004_v4_1"],
-        85: ["br2_004_v4_2","br2_004_v4_3","br2_004_v4_4"]
+        85: ["br2_004_v4_2", "br2_004_v4_3", "br2_004_v4_4"]
     }
 };
 
-// Click event for video icon (Student Book only)
+// VIDEO BUTTON
+
 videoBtn.addEventListener("click", function(e) {
+
     e.preventDefault();
     e.stopPropagation();
-   // TOGGLE: hide if already visible
+
     if (videoListContainer.style.display === "flex") {
         videoListContainer.style.display = "none";
         return;
     }
 
-    // Clear previous buttons
     videoListContainer.innerHTML = "";
-    videoListContainer.style.display = "flex";
 
-    if (currentImages.length === 0) return;
+    if (!currentImages.length) return;
 
     const pageSrc = currentImages[currentIndex];
 
-    // ONLY show videos for Student Book pages
-    if (!pageSrc.includes("student-book-pages")) return; // <- key change
+    if (!pageSrc.includes("student-book-pages")) return;
 
-    // Extract unit number
     const unitMatch = pageSrc.match(/unit_(\d+)/i);
-    if (!unitMatch) return;
-    const unit = parseInt(unitMatch[1]);
-
-    // Extract page number
     const pageMatch = pageSrc.match(/page(\d+)/i);
-    if (!pageMatch) return;
-    const pageNum = parseInt(pageMatch[1]);
 
-    // Get videos for this page
+    if (!unitMatch || !pageMatch) return;
+
+    const unit = Number(unitMatch[1]);
+    const pageNum = Number(pageMatch[1]);
+
+    const tracks = unitVideos[unit]?.[pageNum] || [];
+
+    if (!tracks.length) return;
+
     const unitFolder = `unit_${unit}`;
-const tracks = unitVideos[unit]?.[pageNum] || [];
-
-    if (tracks.length === 0) return; // <- do nothing if no videos
 
     tracks.forEach((track, index) => {
+
         const btn = document.createElement("button");
+
         btn.textContent = `Video ${index + 1}`;
 
         btn.addEventListener("click", () => {
-            videoSource.src = `/video/${unitFolder}/${track}.mp4`;
+
+            const videoPath = `/video/${unitFolder}/${track}.Mp4`;
+
+            console.log("Loading video:", videoPath);
+
+            videoSource.src = videoPath;
+
             videoPlayer.load();
+
             showVideoPlayer();
+
         });
 
         videoListContainer.appendChild(btn);
+
     });
+
+    videoListContainer.style.display = "flex";
+
 });
 
-// Hide video list if click outside
+// HIDE VIDEO LIST WHEN CLICKING OUTSIDE
+
 window.addEventListener("click", () => {
     videoListContainer.style.display = "none";
 });
