@@ -270,21 +270,21 @@ function loadStudentUnit(unitNumber) {
 
     let pageNumbers = [];
     switch(unitNumber) {
-        case "1": pageNumbers = [6,7,8,9,10,11]; break;
-        case "2": pageNumbers = [12,13,14,15,16,17]; break;
-        case "3": pageNumbers = [18,19,20,21,22,23,24,25]; break;
-        case "4": pageNumbers = [26,27,28,29,30,31]; break;
-        case "5": pageNumbers = [32,33,34,35,36,37]; break;
-        case "6": pageNumbers = [38,39,40,41,42,43,44,45]; break;
-        case "7": pageNumbers = [46,47,48,49,50,51]; break;
-        case "8": pageNumbers = [52,53,54,55,56,57]; break;
-        case "9": pageNumbers = [58,59,60,61,62,63,64,65]; break;
-        case "10": pageNumbers = [66,67,68,69,70,71]; break;
-        case "11": pageNumbers = [72,73,74,75,76,77]; break;
-        case "12": pageNumbers = [78,79,80,81,82,83,84,85]; break;
+        case "1": pageNumbers = [9,10,11,12,13,14,15,16,17,18]; break;
+        case "2": pageNumbers = [19,20,21,22,23,24,25,26,27,28]; break;
+        case "3": pageNumbers = [29,30,31,32,33,34,35,36,37,38]; break;
+        case "4": pageNumbers = [39,40,41,42,43,44,45,46,47,48]; break;
+        case "5": pageNumbers = [49,50,51,52,53,54,55,56,57,58]; break;
+        case "6": pageNumbers = [59,60,61,62,63,64,65,66,67,68]; break;
+        case "7": pageNumbers = [69,70,71,72,73,74,75,76,77,78]; break;
+        case "8": pageNumbers = [79,80,81,82,83,84,85,86,87,88]; break;
+        case "9": pageNumbers = [89,90,91,92,93,94,95,96,97,98]; break;
+        case "10": pageNumbers = [99,100,101,102,103,104,105,106,107,108]; break;
+        case "11": pageNumbers = [109,110,111,112,113,114,115,116,117,118]; break;
+        case "12": pageNumbers = [119,120,121,122,123,124,125,126,127,128]; break;
         default: pageNumbers = []; break;
-
     }
+
 
     pageNumbers.forEach(num => {
         currentImages.push(basePath + "page" + num + ".jpg");
@@ -308,19 +308,20 @@ function loadActivityUnit(unitNumber) {
     let pageNumbers = [];
     switch(unitNumber) {
         case "1": pageNumbers = [106,107]; break;
-        case "2": pageNumbers = [107,108]; break;
-        case "3": pageNumbers = [109,110]; break;
-        case "4": pageNumbers = [111,112]; break;
-        case "5": pageNumbers = [113,114]; break;
-        case "6": pageNumbers = [115,116]; break;
-        case "7": pageNumbers = [117,118]; break;
-        case "8": pageNumbers = [119,120]; break;
-        case "9": pageNumbers = [121,122]; break;
-        case "10": pageNumbers = [123,124]; break;
-        case "11": pageNumbers = [125,126]; break;
-        case "12": pageNumbers = [127,128]; break;
+        case "2": pageNumbers = [108,109]; break;
+        case "3": pageNumbers = [110,111]; break;
+        case "4": pageNumbers = [112,113]; break;
+        case "5": pageNumbers = [114,115]; break;
+        case "6": pageNumbers = [116,117]; break;
+        case "7": pageNumbers = [118,119]; break;
+        case "8": pageNumbers = [120,121]; break;
+        case "9": pageNumbers = [122,123]; break;
+        case "10": pageNumbers = [124,125]; break;
+        case "11": pageNumbers = [126,127]; break;
+        case "12": pageNumbers = [128,129]; break;
         default: pageNumbers = []; break;
     }
+
 
     pageNumbers.forEach(num => {
         currentImages.push(basePath + "page" + num + ".jpg");
@@ -782,20 +783,24 @@ else {
 
     // Define audio tracks for all units (Student Book)
     const studentBookAudioTracks = {
-        1: {7:["page7_Track_1.1"],9:["page9_Track_1.2","page9_Track_1.3"],10:["page10_Track_1.4","page10_Track_1.5"],11:["page11_Track_1.6"]},
-        2: {13:["page13_Track_2.1"],14:["page14_Track_2.2"],15:["page15_Track_2.3","page15_Track_2.4","page15_Track_2.5"],16:["page16_Track_2.6"]},
-
-
-
-
-
-
-        
+        1:{10:["page10_Track_1.1","page10_Track_1.2","page10_Track_1.3"],11:["page11_Track_1.4","page11_Track_1.5"],12:["page12_Track_1.6","page12_Track_1.7"],13:["page13_Track_1.8","page13_Track_1.9","page13_Track_1.10"],14:["page14_Track_1.11","page14_Track_1.12"],15:["page15_Track_1.13"],16:["page16_Track_1.14"],17:["page17_Track_1.15","page17_Track_1.16"]},
+        2:{20:["page20_Track_2.1","page20_Track_2.2","page20_Track_2.3"],21:["page21_Track_2.4","page21_Track_2.5","page21_Track_2.6"],22:["page22_Track_2.7","page22_Track_2.8"],23:["page23_Track_2.9","page23_Track_2.10","page23_Track_2.10","page23_Track_2.11"],26:["page26_Track_2.12","page26_Track_2.13"],27:["page27_Track_2.14","page27_Track_2.15","page27_Track_2.16","page27_Track_2.17","page27_Track_2.18"],28:["page28_Track_2.19"]},
+        3:{30:["page30_Track_3.1","page30_Track_3.2"],31:["page31_Track_3.3","page31_Track_3.4"],32:["page32_Track_3.5"],33:["page33_Track_3.6"],34:["page34_Track_3.7"],36:["page36_Track_3.8"],37:["page37_Track_3.9","page37_Track_3.10"]},
+        4:{40:["page40_Track_4.1","page40_Track_4.2"],41:["page41_Track_4.3","page41_Track_4.4"],42:["page42_Track_4.5"],43:["page43_Track_4.6","page43_Track_4.7"],45:["page45_Track_4.8"],46:["page46_Track_4.9","page46_Track_4.10","page46_Track_4.11"],47:["page47_Track_4.12","page47_Track_4.13","page47_Track_4.14","page47_Track_4.15"],48:["page48_Track_4.16"]},
+        5:{50:["page50_Track_5.1","page50_Track_5.2"],51:["page51_Track_5.3","page51_Track_5.4","page51_Track_5.5","page51_Track_5.6"],52:["page52_Track_5.7","page52_Track_5.8"],53:["page53_Track_5.9","page53_Track_5.10"],54:["page54_Track_5.11"],56:["page56_Track_5.12","page56_Track_5.13","page56_Track_5.14"],57:["page57_Track_5.15","page57_Track_5.16","page57_Track_5.17"]},
+        6:{60:["page60_Track_6.1","page60_Track_6.2"],61:["page61_Track_6.3","page61_Track_6.4","page61_Track_6.5"],62:["page62_Track_6.6","page62_Track_6.7","page62_Track_6.8"],63:["page63_Track_6.9"],64:["page64_Track_6.10"],66:["page66_Track_6.11","page66_Track_6.12"],67:["page67_Track_6.13","page67_Track_6.14","page67_Track_6.15"],68:["page68_Track_6.16"]},
+        7:{70:["page70_Track_7.1"],71:["page71_Track_7.2","page71_Track_7.3"],72:["page72_Track_7.4","page72_Track_7.5"],73:["page73_Track_7.6"],76:["page76_Track_7.7"],77:["page77_Track_7.8"]},
+        8:{80:["page80_Track_8.1"],81:["page81_Track_8.2","page81_Track_8.3"],82:["page82_Track_8.4","page82_Track_8.5","page82_Track_8.6"],83:["page83_Track_8.7","page83_Track_8.8"],84:["page84_Track_8.9","page84_Track_8.10"],85:["page85_Track_8.11"],86:["page86_Track_8.12"],87:["page87_Track_8.13","page87_Track_8.14","page87_Track_8.15"]},
+        9:{90:["page90_Track_9.1","page90_Track_9.2","page90_Track_9.3"],91:["page91_Track_9.4","page91_Track_9.5","page91_Track_9.6"],92:["page92_Track_9.7","page92_Track_9.8","page92_Track_9.9"],93:["page93_Track_9.10"],97:["page97_Track_9.11","page97_Track_9.12"]},
+        10:{100:["page100_Track_10.1","page100_Track_10.2"],101:["page101_Track_10.3","page101_Track_10.4","page101_Track_10.5"],102:["page102_Track_10.6","page102_Track_10.7"],103:["page103_Track_10.8","page103_Track_10.9","page103_Track_10.10"],104:["page104_Track_10.11"],106:["page106_Track_10.12"],107:["page107_Track_10.13"]},
+        11:{111:["page111_Track_11.1","page111_Track_11.2","page111_Track_11.3"],112:["page112_Track_11.4","page112_Track_11.5"],113:["page113_Track_11.6","page113_Track_11.7"],116:["page116_Track_11.8","page116_Track_11.9","page116_Track_11.10"],117:["page117_Track_11.11","page117_Track_11.12"],118:["page118_Track_11.13"]},
+        12:{120:["page120_Track_12.1","page120_Track_12.2"],121:["page121_Track_12.3"],122:["page122_Track_12.4","page122_Track_12.5"],123:["page123_Track_12.6","page123_Track_12.7"],124:["page124_Track_12.8"],126:["page126_Track_12.9","page126_Track_12.10"],127:["page127_Track_12.11","page127_Track_12.12","page127_Track_12.13"],128:["page128_Track_12.14"]},
     };
+
 
     // Define audio tracks for all units (Activity Book)
     const activityBookAudioTracks = {
-        1: {4:["page4_Track_02"],6:["page6_Track_03"],7:["page7_Track_04"]},
+              1: {4:["page4_Track_02"],6:["page6_Track_03"],7:["page7_Track_04"]},
         2: {10:["page10_Track_05"],12:["page12_Track_06"],16:["page16_Track_07"]},
         3: {18:["page18_Track_08"],19:["page19_Track_09"],20:["page20_Track_10"],21:["page21_Track_11"],22:["page22_Track_12"]},
         4: {24:["page24_Track_13"],25:["page25_Track_14"],26:["page26_Track_15"],28:["page28_Track_16"]},
@@ -808,6 +813,7 @@ else {
         11: {78:["page78_Track_40"],80:["page80_Track_41"]},
         12: {84:["page84_Track_42"],86:["page86_Track_43"],87:["page87_Track_44"] }
     };
+
 
     // Pick the correct track list
     let tracks;
@@ -879,28 +885,30 @@ videoPlayer.addEventListener("dblclick", () => {
 
 // Define videos for Unit 1
 const unitVideos = {
-    1: {
+      1: {
+        10: ["presentation1"],
         },
     3: {
-        24: ["br2e_p-i_v1_1","br2e_p-i_v1_2","br2e_p-i_v1_3"],
-        25: ["br2e_p-i_v1_4final"]
+        24: ["br2_004_v1_1","br2_004_v1_2"],
+        25: ["br2_004_v1_3"]
     },
 
     6: {
-        44: ["br2e_p-i_v2_1"],
-        45: ["br2e_p-i_v2_2","br2e_p-i_v2_3"]
+        44: ["br2_004_v2_1"],
+        45: ["br2_004_v2_2","br2_004_v2_3"]
     },
 
     9: {
-        64: ["br2e_p-i_v3_1"],
-        65: ["br2e_p-i_v3_2"]
+        64: ["br2_004_v3_1", "br2_004_v3_2"],
+        65: ["br2_004_v3_3","br2_004_v3_4","br2_004_v3_5","br2_004_v3_6"]
     },
 
     12: {
-        84: ["br2e_p-i_v4_1"],
-        85: ["br2e_p-i_v4_2"]
+        84: ["br2_004_v4_1"],
+        85: ["br2_004_v4_2","br2_004_v4_3","br2_004_v4_4"]
     }
 };
+
 // Click event for video icon (Student Book only)
 videoBtn.addEventListener("click", function(e) {
     e.preventDefault();
